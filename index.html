@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ART 205 | Joshua's Project</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+--primary: #4a90e2;
+--accent: #9013fe;
+--dark: #222;
+--light: #f4f4f4;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', Arial, sans-serif; }
+html { scroll-behavior: smooth; }
+
+/* HEADER */
+header {
+background: var(--dark);
+color: #fff;
+position: sticky; top: 0;
+box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+z-index: 100;
+}
+.navbar {
+display: flex; justify-content: space-between; align-items: center;
+padding: 1rem 5%;
+}
+.logo { font-size: 1.5rem; }
+.logo span { color: var(--primary); text-shadow: 0 0 5px var(--primary); }
+.nav-links { display: flex; gap: 20px; list-style: none; }
+.nav-links a {
+color: #fff; text-decoration: none; font-weight: 500; transition: 0.3s;
+}
+.nav-links a:hover { color: var(--primary); text-shadow: 0 0 5px var(--primary); }
+
+/* SECTIONS */
+section { padding: 80px 5%; min-height: 80vh; }
+#home {
+display: grid; place-items: center; text-align: center;
+background: linear-gradient(135deg, var(--primary), var(--accent));
+color: #fff; animation: fadeIn 2s ease;
+}
+.group-photo {
+width: 220px; height: 220px; border-radius: 50%; object-fit: cover;
+box-shadow: 0 8px 20px rgba(0,0,0,0.4); cursor: pointer;
+transition: transform 0.3s, box-shadow 0.3s; border: 4px solid #fff;
+}
+.group-photo:hover { transform: scale(1.05); box-shadow: 0 12px 30px rgba(0,0,0,0.5); }
+
+#about {
+display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;
+background: var(--light);
+}
+.card {
+background: #fff; padding: 20px; border-radius: 10px;
+box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: 0.3s;
+}
+.card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+
+#contact { background: #fff; }
+.contact-form {
+display: grid; gap: 15px; max-width: 500px; margin: auto;
+}
+.contact-form input, .contact-form textarea {
+padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem;
+}
+.contact-form input:focus, .contact-form textarea:focus {
+border-color: var(--primary); outline: none; box-shadow: 0 0 5px var(--primary);
+}
+.btn {
+background: var(--primary); color: #fff; padding: 12px; border: none; border-radius: 8px;
+cursor: pointer; font-size: 1rem; transition: 0.3s;
+}
+.btn:hover { background: var(--accent); box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+
+/* FOOTER */
+footer {
+background: var(--dark); color: #fff; text-align: center; padding: 1.5rem;
+}
+.socials i { margin: 0 10px; font-size: 1.2rem; cursor: pointer; transition: 0.3s; }
+.socials i:hover { color: var(--primary); }
+
+/* MODALS */
+.modal {
+display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+background: rgba(0,0,0,0.7); justify-content: center; align-items: center; z-index: 200;
+}
+.modal-content {
+background: #fff; padding: 2rem; border-radius: 10px; width: 90%; max-width: 500px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.5); animation: slideDown 0.4s ease; text-align: center;
+}
+.close { float: right; font-size: 28px; cursor: pointer; color: #333; }
+.close:hover { color: red; }
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+.navbar { flex-direction: column; gap: 10px; }
+.nav-links { flex-direction: column; text-align: center; }
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+@keyframes slideDown { from {transform: translateY(-50px);} to {transform: translateY(0);} }
+</style>
+</head>
+<body>
+
+<header>
+<nav class="navbar">
+<h1 class="logo">Team <span>Creatives</span></h1>
+<ul class="nav-links">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About Us</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<!-- HOME -->
+<section id="home">
+<div>
+<img src="https://www.facebook.com/photo/?fbid=122123820399356591&set=a.122109935397356591&__tn__=%3C" alt="Group Photo" class="group-photo" id="openModal">
+<h2 style="margin-top:20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">We Design. We Code. We Create.</h2>
+<p>Joshua's ART 205 Final Project - Responsive Portfolio Website</p>
+</div>
+</section>
+
+<!-- ABOUT US -->
+<section id="about">
+<div class="card">
+<h3><i class="fa-solid fa-code"></i> Our Skills</h3>
+<p>HTML5, CSS3, JavaScript, Responsive Design, UI/UX, Git & GitHub</p>
+</div>
+<div class="card">
+<h3><i class="fa-solid fa-diagram-project"></i> Group Projects</h3>
+<p>Portfolio Website, Landing Page, Student Dashboard UI</p>
+</div>
+<div class="card">
+<h3><i class="fa-solid fa-bullseye"></i> Our Goal</h3>
+<p>To build beautiful, functional, and responsive websites that solve real problems.</p>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2 style="text-align:center; margin-bottom:30px;">Contact Us</h2>
+<form class="contact-form" onsubmit="confirmSubmit(event)">
+<input type="text" placeholder="Your Name" required>
+<input type="email" placeholder="Your Email" required>
+<textarea rows="5" placeholder="Your Message" required></textarea>
+<button type="submit" class="btn"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+</form>
+</section>
+
+<footer>
+<p>&copy; 2026 Joshua's Project  | ART 205 Final Project</p><br>
+<div class="socials">
+<i class="fab fa-github"></i> <i class="fab fa-whatsapp"></i> <i class="fab fa-facebook"></i>
+</div>
+</footer>
+
+<!-- GROUP INFO MODAL -->
+<div id="groupModal" class="modal">
+<div class="modal-content">
+<span class="close">&times;</span>
+<h2>Project objective</h2>
+<p>I'm Joshua Gbatu, a student at the Starz University,<br> College of Science and Technology. 
+    This is an individual Project broaddcasting my skills for the knowledge learned from Mr. Emmanuel Dolokelen the past semester.</p>
+<button class="btn btn-close" style="margin-top:15px;">Close</button>
+</div>
+</div>
+
+<script>
+// Group Photo Modal
+const modal = document.getElementById("groupModal");
+const openBtn = document.getElementById("openModal");
+const closeBtn = document.querySelector(".close");
+const closeBtn2 = document.querySelector(".btn-close");
+
+openBtn.onclick = () => modal.style.display = "flex";
+closeBtn.onclick = closeBtn2.onclick = () => modal.style.display = "none";
+window.onclick = (e) => { if(e.target == modal) modal.style.display = "none" }
+
+// Contact Form Confirmation Modal
+function confirmSubmit(e) {
+e.preventDefault();
+if(confirm("Are you sure you want to submit this form?")) {
+alert("Form submitted successfully! ✅");
+e.target.reset();
+}
+}
+</script>
+
+</body>
+</html>
